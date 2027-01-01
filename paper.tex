@@ -34,7 +34,7 @@
 \begin{abstract}
 In the fully active version of the game of cops and robbers, every cop and the robber must move to an adjacent vertex on
 every turn. Gromovikov, Kinnersley and Seamone asked whether the number of cops that are needed in this game is at most
-the usual cop number for every graph that is not bipartite. We show that the answer is no. Take the Cartesian product of
+the usual cop number for every graph that is not bipartite. The answer is no: this is contained in a theorem of Ellison from 2019, which uses other terms. We give other examples that are small and easy to describe. Take the Cartesian product of
 two complete graphs with $m$ and $n$ vertices, where $m,n\ge 3$, and replace every vertex by $t\ge 2$ independent copies.
 If $t\ge 3$ or $\max(m,n)\ge 4$, then the resulting graph is connected and not bipartite, its cop number is $2$, and its
 fully active cop number is $3$. The smallest example in this family has $24$ vertices. For $t\ge 3$ the result is closely
@@ -68,7 +68,12 @@ Is $\ca(G)\le c(G)$ for every non-bipartite graph $G$?
 \end{quote}
 
 \subsection{The result}
-The answer is no. The \emph{Cartesian product} $K_m\cart K_n$ of two complete graphs is the graph of the moves of a rook on a board
+The answer is no. It is contained in a paper of Ellison \cite{El} that appeared in 2019: for every $p\ge2$ there is a connected graph with cop number $p$ and
+fully active cop number $2p-1$ \cite[Proposition 3]{El}. The games are described there by graphs with and without loops. The graphs contain complete graphs with $2p$ vertices, so they are not
+bipartite, and for $p=2$ one gets $c=2$ and $\ca=3$. We read this in Ellison's thesis \cite{ElT}, whose first chapter has the same content. The first version of this note, of 1 January 2027, did not know it
+and presented the answer as new. What we add are explicit small examples with a short complete proof.
+
+The \emph{Cartesian product} $K_m\cart K_n$ of two complete graphs is the graph of the moves of a rook on a board
 with $m$ rows and $n$ columns: its vertices are the pairs $(i,j)$ with $0\le i<m$ and $0\le j<n$, and two different pairs are
 adjacent if they have the same first or the same second coordinate. The \emph{$t$-blowup} $H^{(t)}$ of a graph $H$ is obtained by replacing every vertex $v$
 by $t$ pairwise non-adjacent \emph{copies} and joining every copy of $v$ with every copy of $w$ whenever $vw$ is an edge of $H$. As in
@@ -315,7 +320,8 @@ The program \file{shadow.cpp} looks for connected non-bipartite graphs $H$ with 
 the graphs with at most $9$ vertices there are exactly two. Both have $9$ vertices and are $4$-regular. One is $K_3\cart K_3$. The other one has the code
 \file{HEhethk} in the format graph6, and \file{verify.py} finds $c=2$ and $\ca=3$ for its $3$-blowup.
 
-We do not know the smallest non-bipartite graph with $\ca(G)>c(G)$, and we do not know how large $\ca(G)-c(G)$ can be for non-bipartite graphs.
+We do not know the smallest non-bipartite graph with $\ca(G)>c(G)$. By the result of Ellison \cite{El} the difference $\ca(G)-c(G)$ can be arbitrarily large for non-bipartite graphs. We do not know whether
+the upper bound $\ca(G)=2c(G)$ is attained by a non-bipartite graph.
 
 \subsection*{Acknowledgments}
 The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
@@ -330,6 +336,15 @@ T. Chih and L. Scull, \emph{Cops and robbers: a $\times$-homotopy invariant vari
 \bibitem{DG}
 S. Das and H. Gahlawat, \emph{On the cop number of string graphs}, Electron. J. Combin. \textbf{32} (2025), no. 4, Paper P4.8.
 \url{https://doi.org/10.37236/13317}
+
+\bibitem{El}
+D. Ellison, The impact of loops on the game of cops and robbers on graphs, \emph{Discrete Math.} \textbf{342} (2019), 917-925.
+\href{https://doi.org/10.1016/j.disc.2018.10.010}{doi:10.1016/j.disc.2018.10.010}.
+
+\bibitem{ElT}
+D. Ellison, Cops, robbers and firefighters on graphs, PhD thesis, RMIT University, Melbourne.
+\url{https://research-repository.rmit.edu.au/articles/thesis/_/27582003}.
+
 
 \bibitem{GKS}
 I. Gromovikov, W. B. Kinnersley and B. Seamone, \emph{Fully active cops and robbers}, Australas. J. Combin. \textbf{76} (2020),

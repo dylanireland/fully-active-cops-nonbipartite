@@ -10,7 +10,7 @@ date-released: 2027-01-01
 license: MIT
 abstract: >-
   Gromovikov, Kinnersley and Seamone asked whether the fully active cop number of a graph that is not bipartite is
-  at most its cop number. This repository has a note that answers the question. The answer is no: suitable blowups of
+  at most its cop number. The answer is no, which is contained in a paper of D. Ellison from 2019. This repository has a note with other, small examples: suitable blowups of
   the Cartesian product of two complete graphs have cop number 2 and fully active cop number 3. The smallest of them
   has 24 vertices. The programs check small cases. Not peer reviewed. The programs are under the MIT License. The note
   and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).

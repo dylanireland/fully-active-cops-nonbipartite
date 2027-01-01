@@ -19,7 +19,8 @@ turn.
 A network is called bipartite if its places can be colored black and white so that every move changes the color, like the
 moves of a knight on a chessboard. In such networks the duty to move can hurt the cops a lot, because they can have the wrong
 color at the wrong time. All networks known to the three authors in which the fully active game needs more cops were of this kind, and the question
-was whether this is always so.
+was whether this is always so. It is not. This is contained in a paper of D. Ellison from 2019 [3], which the first version of this note did not know. The note gives
+other examples, which are small and easy to describe.
 
 ## The example
 
@@ -47,7 +48,10 @@ exception: the board with 3 rows and 3 columns needs three chairs on each square
   fully active game with enough chairs on each place. So for three or more chairs the result is a short step from theirs. The case of two
   chairs, which gives the example with 24 places, needs its own argument.
 
-Not known: the smallest example, and how large the difference can be in networks that are not bipartite.
+- D. Ellison [3] found, for every p from 2 on, networks that need p cops in the usual game and 2p - 1 cops in the fully active game. They contain
+  triangles, so they are not bipartite. This already answers the question.
+
+Not known: the smallest example, and whether a network that is not bipartite can need twice as many cops.
 
 ## Check it
 
@@ -82,6 +86,8 @@ How the work was made is stated in the Acknowledgments of the note.
 1. I. Gromovikov, W. B. Kinnersley and B. Seamone, [Fully active cops and robbers](https://arxiv.org/abs/1808.06734),
    *Australasian Journal of Combinatorics* 76 (2020), 248-265.
 2. T. Chih and L. Scull, [Cops and robbers: a x-homotopy invariant variant](https://arxiv.org/abs/2603.13192), preprint, 2026.
+3. D. Ellison, [The impact of loops on the game of cops and robbers on graphs](https://doi.org/10.1016/j.disc.2018.10.010), Discrete Math. 342
+   (2019), 917-925. Read in the first chapter of the author's [thesis](https://research-repository.rmit.edu.au/articles/thesis/_/27582003).
 
 The note has the full list of references.
 
