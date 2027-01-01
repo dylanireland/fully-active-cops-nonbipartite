@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2027-01-01
+url: "https://hexagonmath.org/2701.00404"
 license: MIT
 abstract: >-
   Gromovikov, Kinnersley and Seamone asked whether the fully active cop number of a graph that is not bipartite is

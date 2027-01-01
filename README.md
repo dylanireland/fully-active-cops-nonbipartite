@@ -6,6 +6,8 @@ Some cops chase a robber through a network. I. Gromovikov, W. B. Kinnersley and 
 networks, a rule that forbids everybody to stand still can never make the work of the cops harder [1]. The note in this repository,
 [paper.tex](paper.tex), shows that it can.
 
+The paper is on Hexagon: [hexagon:2701.00404](https://hexagonmath.org/2701.00404).
+
 ## The game
 
 The network has places, and some pairs of places are joined. First the cops choose their places, then the robber chooses his.
