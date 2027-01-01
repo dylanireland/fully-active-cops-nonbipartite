@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Non-bipartite graphs whose fully active cop number exceeds the cop number"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2027-01-01
+license: MIT
+abstract: >-
+  Gromovikov, Kinnersley and Seamone asked whether the fully active cop number of a graph that is not bipartite is
+  at most its cop number. This repository has a note that answers the question. The answer is no: suitable blowups of
+  the Cartesian product of two complete graphs have cop number 2 and fully active cop number 3. The smallest of them
+  has 24 vertices. The programs check small cases. Not peer reviewed. The programs are under the MIT License. The note
+  and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - cops and robbers
+  - fully active cop number
+  - blowup of a graph
+  - pursuit-evasion game

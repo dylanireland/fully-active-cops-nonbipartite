@@ -1,0 +1,359 @@
+% Non-bipartite graphs whose fully active cop number exceeds the cop number. Dylan Ireland, January 2027.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Non-bipartite graphs whose fully active cop number exceeds the cop number}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\cart}{\mathbin{\square}}
+\newcommand{\ca}{c_a}
+\newcommand{\csa}{c_{SA}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Fully active cops on non-bipartite graphs]{Non-bipartite graphs whose fully active cop number exceeds the cop number}
+\author{Dylan Ireland}
+\date{January 2027}
+\subjclass[2020]{05C57, 91A24, 91A43}
+\keywords{cops and robbers, fully active cop number, blowup of a graph, pursuit-evasion game}
+
+\begin{document}
+
+\begin{abstract}
+In the fully active version of the game of cops and robbers, every cop and the robber must move to an adjacent vertex on
+every turn. Gromovikov, Kinnersley and Seamone asked whether the number of cops that are needed in this game is at most
+the usual cop number for every graph that is not bipartite. We show that the answer is no. Take the Cartesian product of
+two complete graphs with $m$ and $n$ vertices, where $m,n\ge 3$, and replace every vertex by $t\ge 2$ independent copies.
+If $t\ge 3$ or $\max(m,n)\ge 4$, then the resulting graph is connected and not bipartite, its cop number is $2$, and its
+fully active cop number is $3$. The smallest example in this family has $24$ vertices. For $t\ge 3$ the result is closely
+related to recent work of Chih and Scull on a game in which the robber may step onto a cop without being caught: we show that
+the fully active cop number of a blowup with sufficiently many copies is the cop number of their game on the original graph.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The two games}
+All graphs in this paper are finite, simple and undirected, and have at least two vertices. In the game of \emph{cops and robbers}, introduced by
+Nowakowski and Winkler \cite{NW} and by Quilliot \cite{Q}, some cops first choose vertices of a connected graph $G$, and then
+the robber chooses a vertex. Several cops may be on the same vertex. After that the two sides take turns, and the cops begin. On their turn each
+cop moves to an adjacent vertex or stays where she is, and on his turn the robber does the same. Everybody sees everything.
+The cops win if at some time a cop and the robber are on the same vertex, and the robber wins if this never happens. The
+\emph{cop number} $c(G)$ is the least number of cops that can force a win.
+
+Gromovikov, Kinnersley and Seamone \cite{GKS} studied the \emph{fully active} game. It has the same rules, except that nobody may
+stay: on every turn each cop, and then the robber, must move to an adjacent vertex. The least number of cops that can force a win
+in this game is the \emph{fully active cop number} $\ca(G)$. The obligation to move can hurt either side. They proved
+\cite[Theorem 3.1]{GKS} that
+\[
+c(G)-1\le\ca(G)\le2c(G),
+\]
+and that both bounds are attained. The examples with $\ca(G)>c(G)$ that they knew are all bipartite, and they wrote that ``it is not
+unreasonable to suspect'' that this is necessary. Their Question 2 is:
+\begin{quote}
+Is $\ca(G)\le c(G)$ for every non-bipartite graph $G$?
+\end{quote}
+
+\subsection{The result}
+The answer is no. The \emph{Cartesian product} $K_m\cart K_n$ of two complete graphs is the graph of the moves of a rook on a board
+with $m$ rows and $n$ columns: its vertices are the pairs $(i,j)$ with $0\le i<m$ and $0\le j<n$, and two different pairs are
+adjacent if they have the same first or the same second coordinate. The \emph{$t$-blowup} $H^{(t)}$ of a graph $H$ is obtained by replacing every vertex $v$
+by $t$ pairwise non-adjacent \emph{copies} and joining every copy of $v$ with every copy of $w$ whenever $vw$ is an edge of $H$. As in
+\cite{GKS} we call $v$ the \emph{shadow} of its copies.
+
+\begin{theorem}\label{thm:main}
+Let $m,n\ge3$, and let $t\ge3$, or $t=2$ and $\max(m,n)\ge4$. Then the graph $G=(K_m\cart K_n)^{(t)}$ is connected and
+not bipartite, and
+\[
+c(G)=2,\qquad \ca(G)=3 .
+\]
+\end{theorem}
+
+The smallest graph in the theorem is $(K_3\cart K_4)^{(2)}$. It has $24$ vertices, and each of them has $10$ neighbors. The next one is
+$(K_3\cart K_3)^{(3)}$ with $27$ vertices of degree $12$.
+
+The idea is simple. Two copies of the same vertex are not adjacent, and they have the same neighbors. In the usual game two cops win as
+follows. One of them gets to a copy of the robber's shadow, and then she waits. As soon as the robber moves, she catches him, and
+the other cop forces him to move. In the fully active game a cop cannot wait. The robber can hide
+from her on another copy of the vertex on which she stands, because she has to leave.
+
+\subsection{Earlier work}
+Blowups are used already in \cite[Theorem 3.3]{GKS}, where it is shown that blowups of products of trees attain the upper bound $2c(G)$. Those
+graphs are bipartite. Lemma 3.2 of \cite{GKS}, a special case of a theorem of Schr\"oder \cite{Sch}, says that
+\begin{equation}\label{eq:lemma32}
+c(H^{(t)})=c(H)\qquad\text{if $H$ is connected and }c(H)\ge2 .
+\end{equation}
+
+Chih and Scull \cite{CS} introduced the \emph{sneaky-active} game. Everybody has to move, and only a cop who moves onto the robber's
+vertex catches him; if the robber moves onto a cop, nothing happens. Let $\csa(H)$ be the least number of cops that can force a win. They
+proved \cite[Proposition 6.18 and Theorem 6.19]{CS} that $\csa(K_m\cart K_n)=3$ for all $m,n\ge3$. They note that $\ca\le\csa$, but they
+do not discuss Question 2. In Section \ref{sec:link} we show that $\ca(H^{(t)})=\csa(H)$ as soon as $t\ge\csa(H)$.
+With their theorem and \eqref{eq:lemma32} this gives Theorem \ref{thm:main} for $t\ge3$. So for $t\ge3$ the robber's strategy on the
+shadows is in essence theirs, and the step from their game to blowups is what we add. The case $t=2$ is not obtained in
+this way. We give direct and complete proofs for all cases, which do not use \cite{CS} or \eqref{eq:lemma32}.
+
+Of the other questions in \cite{GKS}, Question 1 is about planar graphs; Das and Gahlawat \cite{DG} showed that four fully active cops suffice
+there. For directed graphs there is no general relation between the two cop numbers: Khatri et al.\ \cite{KKK} note that a directed cycle of length $n$ has cop
+number $2$ and fully active cop number $\lceil n/2\rceil$.
+
+\section{The usual game: two cops}
+
+From now on let $m,n\ge3$, $H=K_m\cart K_n$, $t\ge1$ and $G=H^{(t)}$. We write $N(v)$ for the set of neighbors of $v$ in $H$. A vertex of $H$ is
+never in its own set $N(v)$. Two vertices of $G$ are adjacent exactly if their shadows are adjacent in $H$. The graph $H$ is connected and contains triangles. Hence $G$ is
+connected, because every vertex of $H$ has a neighbor, and it contains triangles, so it is not bipartite. Permutations of the first
+coordinates and of the second coordinates are symmetries of $H$, and if $m=n$, so is the exchange of the two coordinates. In general the exchange
+turns $K_m\cart K_n$ into $K_n\cart K_m$.
+
+\begin{lemma}\label{lem:passive}
+$c(G)=2$ for all $m,n\ge3$ and $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+\emph{One cop does not win.} Let $u$ and $w$ be different vertices of $G$. We claim that $u$ itself or a neighbor of $u$ is neither equal
+nor adjacent to $w$. This is clear if $u$ and $w$ are not adjacent. If they are adjacent, we may assume that their shadows are $(a,b)$ and $(a,c)$ with $b\ne c$.
+Let $a'\ne a$. A copy of $(a',b)$ is adjacent to $u$, and it is neither equal nor adjacent to $w$, because $(a',b)$ and $(a,c)$ differ in
+both coordinates. So the robber can start on a vertex that is neither equal nor adjacent to the vertex of the cop, and after each of her
+moves he can again reach such a vertex or stay on one.
+
+\emph{Two cops win.} They start on copies of $(0,0)$ and $(1,1)$. If the robber is next to a cop or on her vertex, he is caught at once. Otherwise
+his shadow is $(0,0)$, $(1,1)$ or $(x,y)$ with $x,y\ge2$.
+
+Case A: a cop $P$ is on a copy of the robber's shadow $v$, the cops are to move, and the other cop $Q$ can move to a neighbor of $v$. Then $P$ stays and $Q$
+makes this move. If the robber stays, $Q$ catches him. If he moves, he moves to a neighbor of his vertex. This is also a neighbor of
+the vertex of $P$, and $P$ catches him. Case A covers the robber's shadows $(0,0)$ and $(1,1)$, because $(0,1)$ is adjacent to both of them.
+
+Case B: the robber's shadow is $(x,y)$ with $x,y\ge2$. The cops move to copies of $(x,0)$ and $(1,y)$. Both are adjacent to the robber,
+so he must move. The shadows $(x,j)$ with $j\ne0$ are adjacent to $(x,0)$, and the shadows $(i,y)$ with $i\ne1$ are adjacent to $(1,y)$. So
+he is caught unless he moves to another copy of $(x,0)$ or of $(1,y)$. The vertex $(1,0)$ is adjacent to both $(x,0)$ and $(1,y)$. So the cop
+whose shadow is now different from his can move to a copy of $(1,0)$, which is adjacent to him, and we are in Case A.
+\end{proof}
+
+\section{The fully active game: three cops win}
+
+\begin{lemma}\label{lem:three}
+$\ca(G)\le3$ for all $m,n\ge3$ and $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+On the shadows this is the strategy of \cite[Theorem 6.19]{CS}. We only follow shadows. If the shadow of a cop is adjacent to the shadow of
+the robber and the cops are to move, she can move to his vertex and catch him.
+
+The cops $C_1,C_2,C_3$ start on copies of $(0,0)$, $(1,1)$, $(2,2)$. If the robber's shadow is not adjacent to one of
+these, it is one of the three, and by symmetry we may assume that it is $(2,2)$, or it is $(x,y)$ with $x,y\ge3$.
+
+\emph{The robber's shadow is $(2,2)$.} The cops move to $C_1=(0,2)$, $C_2=(0,1)$, $C_3=(2,1)$. The robber has to move. If he goes to
+$(2,j)$ with $j\ne1,2$, he is next to $C_3$. If he goes to $(2,1)$, he is next to $C_2$. If he goes to $(i,2)$ with $i\ne0,2$, he is next to
+$C_1$. If he goes to $(0,2)$, he is next to $C_2$. In all cases he is caught.
+
+\emph{The robber's shadow is $(x,y)$ with $x,y\ge3$.} The cops move to $C_1=(x,0)$, $C_2=(1,y)$, $C_3=(2,y)$. The shadows $(x,j)$ with
+$j\ne0,y$ are adjacent to $C_1$, the shadows $(i,y)$ with $i\ne1,x$ are adjacent to $C_2$, and $(1,y)$ is adjacent to $C_3$. So he must go to a copy of $(x,0)$.
+Then the cops move to $C_1=(0,0)$, $C_2=(0,y)$, $C_3=(x,y)$. The robber has to move again. The shadows $(x,j)$ with $j\ne0,y$ are
+adjacent to $C_3$, $(x,y)$ is adjacent to $C_2$, the shadows $(i,0)$ with $i\ne0,x$ are adjacent to $C_1$, and $(0,0)$ is adjacent to $C_2$. He is caught.
+\end{proof}
+
+\section{The fully active game: two cops lose}
+
+Now two cops play the fully active game on $G$, and $t\ge2$. We describe a position in which the cops are to move by the shadows: $v$ is the shadow of
+the robber, and $p$ and $q$ are the shadows of the cops.
+
+\begin{lemma}\label{lem:copies}
+Suppose that the cops are to move, that no cop is on the robber's vertex, and that $p,q\notin N(v)$. Then no cop catches the robber on this turn. Let
+$p'$ and $q'$ be the shadows of the cops after their move, and let $u\in N(v)$ with $p',q'\notin N(u)$. If $t\ge3$, or if $p'$ and $q'$ are not both equal to $u$,
+then the robber can move to a copy of $u$ on which there is no cop.
+\end{lemma}
+
+\begin{proof}
+A cop who catches the robber on her turn comes from a neighbor of his vertex, and the shadow of this neighbor is in $N(v)$. All copies of $u$ are
+adjacent to the robber's vertex. At most two of them are occupied, and at most one if $p'$ and $q'$ are not both equal to $u$.
+\end{proof}
+
+After the robber's move the assumptions of the lemma hold again, with $u$, $p'$, $q'$ in the place of $v$, $p$, $q$. So we only have to show that he
+always finds such a vertex $u$.
+
+\begin{lemma}\label{lem:big}
+Let $\max(m,n)\ge4$.
+\begin{enumerate}
+\item[(a)] For all $p,q$ there is a vertex $v$ of $H$ such that $p,q\notin N(v)$ and not $p=q=v$.
+\item[(b)] Let $p,q\notin N(v)$, $p'\in N(p)$ and $q'\in N(q)$. Then there is $u\in N(v)$ such that $p',q'\notin N(u)$ and not $p'=q'=u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $p=q$, take a vertex $v$ that differs from $p$ in both coordinates. If $p\ne q$ and they are not adjacent, take $v=p$. If they are adjacent, they agree in one coordinate. Take $v$
+with another value of this coordinate and with a value of the other coordinate that is different from those of $p$ and $q$.
+
+(b) By symmetry we may assume that $v=(0,0)$ and $n\ge4$. Then $N(v)$ consists of the set $A$ of the vertices $(0,j)$ with $j\ne0$ and the set $B$ of the
+vertices $(i,0)$ with $i\ne0$. They have $n-1\ge3$ and $m-1\ge2$ elements. Since $p,q\notin N(v)$, no cop can move to $v$, so
+$p',q'\ne v$. We call a vertex of $N(v)$ \emph{blocked} by a cop if it is adjacent to her shadow.
+\begin{itemize}
+\item A cop on $(0,b)\in A$ blocks all of $A$ except $(0,b)$ itself, and nothing in $B$.
+\item A cop on $(a,0)\in B$ blocks all of $B$ except $(a,0)$ itself, and nothing in $A$.
+\item A cop on $(a,b)$ with $a,b\ne0$ blocks exactly $(a,0)$ and $(0,b)$.
+\end{itemize}
+If $p',q'\in A$, take any $u\in B$. If $p',q'\in B$, take any $u\in A$. If one of them is in $A$ and the other one in $B$, take for $u$ the one in
+$A$. If exactly one of them is in $A$ and the other one is $(a,b)$ with $a,b\ne0$, take $u\in B$ with $u\ne(a,0)$. If exactly one of them is in
+$B$ and the other one is $(a,b)$ with $a,b\ne0$, take $u\in A$ with $u\ne(0,b)$. If none of them is in $A\cup B$, they block at most two of the at least three elements of
+$A$. Take for $u$ another one. In all cases $u$ is not blocked, and at most one cop is on a copy of $u$.
+\end{proof}
+
+For $m=n=3$ part (b) fails: if $v=(0,0)$ and the cops move to $(1,2)$ and $(2,1)$, then all four neighbors of $v$ are blocked. The robber has to look
+one step ahead. We write the coordinates as elements $0,1,-1$ of the field with three elements, so that vertices can be added and subtracted. We call a
+position $(v;p,q)$ \emph{safe} if
+\begin{enumerate}
+\item[(S1)] $p,q\notin N(v)$, and
+\item[(S2)] $p=v$, or $q=v$, or $q-v\ne\pm(p-v)$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:small}
+Let $m=n=3$.
+\begin{enumerate}
+\item[(a)] For all $p,q$ there is a vertex $v$ such that $(v;p,q)$ is safe.
+\item[(b)] If $(v;p,q)$ is safe, $p'\in N(p)$ and $q'\in N(q)$, then there is $u\in N(v)$ such that $(u;p',q')$ is safe.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The translations, the exchange of the coordinates and the change of the sign of one coordinate are symmetries of $H$, and they preserve safe positions.
+
+(a) If $p=q$, or if $p\ne q$ are not adjacent, take $v=p$. If $p$ and $q$ are adjacent, we may assume that $p=(0,0)$ and $q=(0,1)$. Take
+$v=(1,-1)$. Both cops differ from it in both coordinates, which gives (S1). We have $p-v=(-1,1)$ and $q-v=(-1,-1)$, which gives (S2).
+
+(b) We may assume that $v=(0,0)$. As before, no cop can move to $v$. So each of $p'$ and $q'$ is in $N(v)=\{(0,\pm1),(\pm1,0)\}$ or in
+$D=\{(a,b):a,b=\pm1\}$.
+
+\emph{Case 1: $p',q'\in N(v)$.} We may assume that $p'=(0,1)$.
+If $q'=(0,1)$, take $u=(0,1)$. Both cops are on $u$.
+If $q'=(0,-1)$, take $u=(1,0)$. It differs from both cops in both coordinates, and $p'-u=(-1,1)$, $q'-u=(-1,-1)$.
+If $q'=(\pm1,0)$, take $u=(0,1)=p'$. It is not adjacent to $q'$, and (S2) holds because $p'=u$.
+
+\emph{Case 2: exactly one of them is in $N(v)$.} We may assume that $p'=(0,1)$ and $q'=(a,b)\in D$.
+If $b=-1$, take $u=(0,1)=p'$. It differs from $q'$ in both coordinates.
+If $b=1$, take $u=(-a,0)$. It differs from both cops in both coordinates. Moreover $p'-u=(a,1)$ and $q'-u=(2a,1)=(-a,1)$, and
+$(-a,1)\ne\pm(a,1)$.
+
+\emph{Case 3: $p',q'\in D$.} A cop on $v$ would have moved to $N(v)$. So by (S1) also $p,q\in D$. Each cop has changed the sign of exactly one of
+her coordinates. By (S2), $q\ne\pm p$. So $p$ and $q$ differ in the sign of exactly one coordinate, that is, the products of the two
+coordinates are different for $p$ and $q$. Both products have changed their sign, so they are different for $p'$ and $q'$ too. Hence $p'$ and $q'$ also differ in exactly one
+coordinate, and by symmetry we may assume that $p'=(a,b)$ and $q'=(a,-b)$. Take $u=(-a,0)$. It differs from both cops in both coordinates, and
+$p'-u=(-a,b)$, $q'-u=(-a,-b)$. These are neither equal nor negatives of each other, so (S2) holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By Lemmas \ref{lem:passive} and \ref{lem:three} it remains to show that two fully active cops do not win on $G$. If $\max(m,n)\ge4$ and $t\ge2$, the robber starts on a copy of the vertex $v$ of Lemma
+\ref{lem:big}(a) without a cop; there is one because the cops are not both on copies of $v$. After every move of the cops he moves to a copy of the vertex $u$ of Lemma \ref{lem:big}(b) without a cop. By Lemma \ref{lem:copies} this is
+possible, and he is never caught. If $m=n=3$ and $t\ge3$, he does the same with Lemma \ref{lem:small}. Here there is always a free copy because $t\ge3$.
+\end{proof}
+
+\section{Blowups and the sneaky-active game}\label{sec:link}
+
+Here $H$ is any connected graph with at least two vertices.
+
+\begin{proposition}\label{prop:link}
+We have $\ca(H^{(t)})\le\csa(H)$ for all $t\ge1$, and $\ca(H^{(t)})=\csa(H)$ for all $t\ge\csa(H)$.
+\end{proposition}
+
+\begin{proof}
+Every move in $H^{(t)}$ gives a move of the shadows in $H$, and every move of a shadow can be lifted to a move in $H^{(t)}$ that ends on any chosen copy.
+
+Let $k=\csa(H)$. In the fully active game on $H^{(t)}$ let $k$ cops follow with their shadows a winning strategy for the sneaky-active game on $H$, against the
+shadow of the robber. At some turn the strategy moves the shadow of a cop from a neighbor of the robber's shadow onto the robber's shadow.
+Then this cop can move onto the vertex of the robber itself. So he is caught at this turn, if not before.
+
+Now let $t\ge k$, and let $k-1$ cops play on $H^{(t)}$. In the sneaky-active game on $H$ the robber can escape from $k-1$ cops forever. Let his
+shadow follow such a strategy against the shadows of the cops, and let him always choose a copy without a cop. There is one, since $t>k-1$. If a cop
+moved onto his vertex, then her shadow would move onto his shadow, and this would be a capture in the sneaky-active game on $H$. So he is never caught.
+\end{proof}
+
+Chih and Scull show that $\csa$ does not change under foldings of a graph. Since $H^{(t)}$ can be folded onto $H$, one has
+$\csa(H^{(t)})=\csa(H)$. The proposition says that for large $t$ the fully active game on $H^{(t)}$ needs the same number of cops.
+
+It follows that a connected non-bipartite graph $H$ with $2\le c(H)<\csa(H)$ always leads to a negative answer to Question 2: by
+\eqref{eq:lemma32} and Proposition \ref{prop:link} the graph $H^{(t)}$ with $t\ge\csa(H)$ has $\ca(H^{(t)})>c(H^{(t)})$. Conversely, every connected
+non-bipartite graph $G$ with $\ca(G)>c(G)$ has this property itself, because $\ca(G)\le\csa(G)$, and because $c(G)=1$ implies $\ca(G)=1$ by
+\cite[Proposition 2.2]{GKS}.
+
+\section{Computations}\label{sec:comp}
+
+The proofs do not use a computer. Nothing in this section is used in them. The programs solve the games completely: starting from the positions in which
+the robber is caught, they find all positions from which the cops can force a win.
+
+The program \file{verify.py} tests Lemmas \ref{lem:big} and \ref{lem:small} for $3\le m\le n\le6$ in all positions, and it computes $c$ and
+$\ca$ for the following blowups of $K_m\cart K_n$.
+\begin{center}
+\begin{tabular}{lccccccccccc}
+\toprule
+$m,n$ & $3,3$ & $3,3$ & $3,3$ & $3,3$ & $3,4$ & $3,4$ & $3,4$ & $3,5$ & $3,5$ & $4,4$ & $4,4$\\
+$t$ & $1$ & $2$ & $3$ & $4$ & $1$ & $2$ & $3$ & $1$ & $2$ & $1$ & $2$\\
+\midrule
+$c$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$\\
+$\ca$ & $2$ & $2$ & $3$ & $3$ & $2$ & $3$ & $3$ & $2$ & $3$ & $2$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the case $m=n=3$, $t=2$ has to be excluded in Theorem \ref{thm:main}. The program \file{check.cpp}, called by \file{run\_check.sh}, is written
+independently in another language. It confirms the values for $m=n=3$ with $t=2$ and for $m=3$, $n=4$, $t=2$, and for $m=n=3$ with $t=3,4$ it confirms that two cops win the usual game and lose the fully active game.
+
+The program \file{scan.cpp} reads a list of graphs, made by the program \file{geng} of McKay and Piperno \cite{MP}, and finds out for each graph whether two
+cops win the usual game and whether two cops win the fully active game. For all connected graphs with $3$ to $10$ vertices, among them
+$11716571$ graphs with $10$ vertices, the two answers are the same. So a graph with $c(G)=2$ and $\ca(G)>2$ has at least $11$ vertices, whether it is
+bipartite or not.
+
+The program \file{shadow.cpp} looks for connected non-bipartite graphs $H$ with $c(H)=2$ and $\csa(H)\ge3$, which give examples by Section \ref{sec:link}. Among
+the graphs with at most $9$ vertices there are exactly two. Both have $9$ vertices and are $4$-regular. One is $K_3\cart K_3$. The other one has the code
+\file{HEhethk} in the format graph6, and \file{verify.py} finds $c=2$ and $\ca=3$ for its $3$-blowup.
+
+We do not know the smallest non-bipartite graph with $\ca(G)>c(G)$, and we do not know how large $\ca(G)-c(G)$ can be for non-bipartite graphs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+
+\bibitem{CS}
+T. Chih and L. Scull, \emph{Cops and robbers: a $\times$-homotopy invariant variant}, preprint, 2026.
+\url{https://arxiv.org/abs/2603.13192}
+
+\bibitem{DG}
+S. Das and H. Gahlawat, \emph{On the cop number of string graphs}, Electron. J. Combin. \textbf{32} (2025), no. 4, Paper P4.8.
+\url{https://doi.org/10.37236/13317}
+
+\bibitem{GKS}
+I. Gromovikov, W. B. Kinnersley and B. Seamone, \emph{Fully active cops and robbers}, Australas. J. Combin. \textbf{76} (2020),
+248-265. \url{https://arxiv.org/abs/1808.06734}
+
+\bibitem{KKK}
+D. Khatri, N. Komarov, A. Krim-Yee, N. Kumar, B. Seamone, V. Virgile and A. Xu, \emph{A study of cops and robbers in oriented
+graphs}, preprint, 2018. \url{https://arxiv.org/abs/1811.06155}
+
+\bibitem{MP}
+B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput. \textbf{60} (2014), 94-112.
+\url{https://doi.org/10.1016/j.jsc.2013.09.003}
+
+\bibitem{NW}
+R. Nowakowski and P. Winkler, \emph{Vertex-to-vertex pursuit in a graph}, Discrete Math. \textbf{43} (1983), 235-239.
+\url{https://doi.org/10.1016/0012-365X(83)90160-7}
+
+\bibitem{Q}
+A. Quilliot, \emph{Th\`ese d'\'Etat}, Universit\'e de Paris VI, 1983.
+
+\bibitem{Sch}
+B. S. W. Schr\"oder, \emph{The copnumber for lexicographic products and sums of graphs}, Contrib. Discrete Math. \textbf{9} (2014),
+no. 2, 45-49. \url{https://doi.org/10.55016/ojs/cdm.v9i2.62306}
+
+\end{thebibliography}
+
+\end{document}
